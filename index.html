@@ -53,135 +53,6 @@
           z-index: -2;
       }
 
-      /* ========================================================
-         SPLASH / LOADING SCREEN ("INFLATION IS REAL")
-      ======================================================== */
-      #splash-screen {
-          position: fixed;
-          inset: 0;
-          z-index: 99999;
-          background: radial-gradient(circle at 50% 45%, #ffffff 0%, #f8fafc 65%, #f1f5f9 100%);
-          display: flex;
-          flex-direction: column;
-          align-items: center;
-          justify-content: center;
-          padding: 24px 18px;
-          text-align: center;
-          transition: opacity 0.55s ease, visibility 0.55s ease;
-      }
-
-      #splash-screen.hide {
-          opacity: 0;
-          visibility: hidden;
-          pointer-events: none;
-      }
-
-      .splash-headline {
-          font-family: 'Outfit', sans-serif;
-          font-size: clamp(26px, 7.6vw, 40px);
-          font-weight: 900;
-          letter-spacing: 0.5px;
-          line-height: 1.08;
-          text-transform: uppercase;
-          margin-bottom: 8px;
-          animation: splashSlideDown 0.6s ease both;
-      }
-
-      .splash-green-text {
-          background: linear-gradient(180deg, #16a34a 0%, #0d7a3e 55%, #064e3b 100%);
-          -webkit-background-clip: text;
-          -webkit-text-fill-color: transparent;
-          filter: drop-shadow(0 2px 3px rgba(6, 78, 59, 0.18));
-      }
-
-      .splash-gold-text {
-          background: linear-gradient(180deg, #fde047 0%, #d97706 55%, #92400e 100%);
-          -webkit-background-clip: text;
-          -webkit-text-fill-color: transparent;
-          filter: drop-shadow(0 2px 3px rgba(146, 64, 14, 0.2));
-      }
-
-      .splash-sub {
-          font-size: clamp(9.5px, 2.8vw, 12.5px);
-          font-weight: 700;
-          letter-spacing: 1.8px;
-          color: #1e293b;
-          text-transform: uppercase;
-          margin-bottom: 10px;
-          animation: splashSlideDown 0.7s ease both;
-      }
-
-      .splash-divider {
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          gap: 10px;
-          margin-bottom: 14px;
-      }
-      .splash-divider .line-green {
-          width: 72px;
-          height: 2px;
-          background: linear-gradient(90deg, transparent, #15803d);
-          border-radius: 2px;
-      }
-      .splash-divider .line-gold {
-          width: 72px;
-          height: 2px;
-          background: linear-gradient(90deg, #d97706, transparent);
-          border-radius: 2px;
-      }
-
-      .splash-artwork {
-          width: 100%;
-          max-width: 400px;
-          height: auto;
-          margin: 4px auto 22px;
-          animation: splashZoomIn 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
-      }
-
-      .splash-loader-box {
-          width: 100%;
-          max-width: 260px;
-          margin-top: 4px;
-      }
-
-      .splash-progress-track {
-          width: 100%;
-          height: 8px;
-          background: #e2e8f0;
-          border-radius: 99px;
-          overflow: hidden;
-          box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.12);
-          border: 1px solid rgba(15, 23, 42, 0.06);
-      }
-
-      .splash-progress-fill {
-          width: 0%;
-          height: 100%;
-          background: linear-gradient(90deg, #16a34a 0%, #22c55e 45%, #f59e0b 100%);
-          border-radius: 99px;
-          transition: width 0.12s linear;
-          box-shadow: 0 0 10px rgba(34, 197, 94, 0.45);
-      }
-
-      .splash-status {
-          margin-top: 9px;
-          font-size: 11px;
-          font-weight: 800;
-          color: #475569;
-          letter-spacing: 0.6px;
-          text-transform: uppercase;
-      }
-
-      @keyframes splashSlideDown {
-          from { opacity: 0; transform: translateY(-12px); }
-          to { opacity: 1; transform: translateY(0); }
-      }
-      @keyframes splashZoomIn {
-          from { opacity: 0; transform: scale(0.92); }
-          to { opacity: 1; transform: scale(1); }
-      }
-
       #app {
           flex: 1;
           overflow-y: auto;
@@ -193,36 +64,13 @@
       @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
 
       /* ========================================================
-         LIVE WITHDRAW MARQUEE BAR (BERGERAK KE KIRI DARI KANAN)
+         LIVE PAYOUT VERTICAL MARQUEE (BERGERAK PELAN BAWAH KE ATAS)
       ======================================================== */
-      .premarket-wrapper {
-          text-align: center;
-          margin-bottom: 10px;
-      }
-
-      .payout-marquee-bar {
-          display: flex;
-          align-items: center;
-          background: rgba(255, 255, 255, 0.94);
-          backdrop-filter: blur(12px);
-          -webkit-backdrop-filter: blur(12px);
-          border: 1.5px solid rgba(34, 197, 94, 0.45);
-          padding: 6px 12px;
-          border-radius: 40px;
-          box-shadow: 0 4px 15px rgba(34, 197, 94, 0.14);
-          overflow: hidden;
-          width: 100%;
-          max-width: 440px;
-          margin: 0 auto;
-      }
-
       .payout-fixed-tag {
           display: inline-flex;
           align-items: center;
           gap: 6px;
-          padding-right: 8px;
           flex-shrink: 0;
-          z-index: 2;
       }
 
       .pulse-dot {
@@ -244,43 +92,75 @@
           font-size: 9.5px;
           font-weight: 900;
           letter-spacing: 0.5px;
-          padding: 2px 7px;
+          padding: 3px 8px;
           border-radius: 6px;
           border: 1px solid #bbf7d0;
       }
 
-      .payout-track-viewport {
-          flex: 1;
+      .payout-vertical-card {
+          padding: 16px;
+          border: 1.5px solid rgba(34, 197, 94, 0.35);
+          box-shadow: 0 6px 20px rgba(34, 197, 94, 0.08);
+      }
+
+      .payout-vertical-header {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          margin-bottom: 10px;
+          padding-bottom: 8px;
+          border-bottom: 1px solid #f1f5f9;
+      }
+
+      .payout-live-sub {
+          font-size: 11px;
+          font-weight: 700;
+          color: var(--text-muted);
+      }
+
+      .payout-vertical-viewport {
+          height: 185px;
           overflow: hidden;
           position: relative;
-          mask-image: linear-gradient(to right, transparent 0%, black 6%, black 94%, transparent 100%);
-          -webkit-mask-image: linear-gradient(to right, transparent 0%, black 6%, black 94%, transparent 100%);
+          mask-image: linear-gradient(to bottom, transparent 0%, black 12%, black 88%, transparent 100%);
+          -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 12%, black 88%, transparent 100%);
       }
 
-      .payout-track {
-          display: inline-flex;
-          align-items: center;
-          white-space: nowrap;
+      .payout-vertical-track {
+          display: flex;
+          flex-direction: column;
           will-change: transform;
-          animation: scrollLeftFromRight 28s linear infinite;
+          animation: scrollBottomToTop 300s linear infinite;
       }
 
-      @keyframes scrollLeftFromRight {
-          0% { transform: translateX(0%); }
-          100% { transform: translateX(-50%); }
+      @keyframes scrollBottomToTop {
+          0% { transform: translateY(0%); }
+          100% { transform: translateY(-50%); }
       }
 
-      .payout-item {
-          display: inline-flex;
+      .payout-v-item {
+          display: flex;
           align-items: center;
-          gap: 5px;
-          margin-right: 26px;
-          font-size: 11.5px;
+          justify-content: space-between;
+          padding: 9px 11px;
+          margin-bottom: 6px;
+          background: #f8fafc;
+          border-radius: 12px;
+          border: 1px solid #e2e8f0;
+          font-size: 12px;
       }
 
-      .pm-pair {
+      .payout-v-left {
+          display: flex;
+          align-items: center;
+          gap: 7px;
           color: #0f172a;
           font-weight: 700;
+      }
+
+      .payout-v-left i {
+          color: #22c55e;
+          font-size: 12px;
       }
 
       .pm-price {
@@ -291,18 +171,12 @@
           letter-spacing: 0.2px;
       }
 
-      .payout-sep {
-          color: #cbd5e1;
-          margin-left: 16px;
-          font-weight: 900;
-      }
-
       /* ========================================================
          HERO SECTION: MINERFI COIN
       ======================================================== */
       .hero-section {
           text-align: center;
-          padding: 4px 0 16px;
+          padding: 4px 0 14px;
           position: relative;
       }
 
@@ -356,7 +230,7 @@
       }
 
       /* ========================================================
-         BALANCE CARD
+         BALANCE CARD (PENAMBANGAN LIVE)
       ======================================================== */
       .balance-dark-card {
           background: linear-gradient(180deg, #131722 0%, #0a0d14 100%);
@@ -371,7 +245,7 @@
               0 14px 35px rgba(0, 0, 0, 0.35),
               0 0 25px rgba(245, 158, 11, 0.35),
               inset 0 1px 1px rgba(255, 255, 255, 0.2);
-          margin: 16px 0 18px;
+          margin: 14px 0 14px;
           overflow: hidden;
       }
 
@@ -421,6 +295,71 @@
           align-items: center;
           white-space: nowrap;
           text-shadow: 0 0 8px rgba(34, 197, 94, 0.4);
+      }
+
+      /* ========================================================
+         CLAIM PROFIT (KIRI) & MINING BALANCE ORANYE (KANAN)
+      ======================================================== */
+      .claim-action-row {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 10px;
+          margin: 0 0 16px;
+          align-items: stretch;
+      }
+
+      .btn-claim-profit {
+          background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
+          color: #ffffff;
+          border: none;
+          border-radius: 16px;
+          padding: 13px 12px;
+          font-size: 13px;
+          font-weight: 800;
+          cursor: pointer;
+          white-space: nowrap;
+          box-shadow: 0 8px 18px rgba(34, 197, 94, 0.28);
+          transition: transform 0.15s ease;
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          gap: 7px;
+      }
+
+      .btn-claim-profit:active {
+          transform: scale(0.96);
+      }
+
+      .mining-balance-box {
+          background: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
+          border: 1.5px solid #fb923c;
+          border-radius: 16px;
+          padding: 9px 12px;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          text-align: center;
+          box-shadow: 0 8px 18px rgba(234, 88, 12, 0.28);
+          min-width: 0;
+      }
+
+      .mining-balance-label {
+          font-size: 9.5px;
+          font-weight: 800;
+          color: rgba(255, 255, 255, 0.92);
+          letter-spacing: 0.6px;
+          text-transform: uppercase;
+          white-space: nowrap;
+      }
+
+      .mining-balance-val {
+          font-family: 'Outfit', sans-serif;
+          font-size: 16px;
+          font-weight: 900;
+          color: #ffffff;
+          margin-top: 2px;
+          white-space: nowrap;
       }
 
       /* ========================================================
@@ -660,183 +599,6 @@
     </style>
   </head>
   <body>
-    <!-- ==========================================
-         SPLASH / LOADING SCREEN
-    ========================================== -->
-    <div id="splash-screen">
-      <h1 class="splash-headline">
-        <span class="splash-green-text">INFLATION</span> <span class="splash-gold-text">IS REAL</span>
-      </h1>
-      <p class="splash-sub">DON'T LET YOUR MONEY LOSE ITS VALUE.</p>
-      <div class="splash-divider">
-        <span class="line-green"></span>
-        <span class="line-gold"></span>
-      </div>
-
-      <svg class="splash-artwork" viewBox="0 0 420 225" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <!-- Gold Stack Coin Gradients -->
-          <linearGradient id="sp-stackSide" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stop-color="#a16207" />
-            <stop offset="35%" stop-color="#facc15" />
-            <stop offset="70%" stop-color="#ca8a04" />
-            <stop offset="100%" stop-color="#713f12" />
-          </linearGradient>
-          <linearGradient id="sp-stackTop" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#fef08a" />
-            <stop offset="100%" stop-color="#d97706" />
-          </linearGradient>
-
-          <!-- Leaf Gradients -->
-          <linearGradient id="sp-leafGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#4ade80" />
-            <stop offset="100%" stop-color="#15803d" />
-          </linearGradient>
-
-          <!-- Center Split Coin Gradients & Clips -->
-          <clipPath id="sp-clipLeft"><rect x="0" y="0" width="100" height="200" /></clipPath>
-          <clipPath id="sp-clipRight"><rect x="100" y="0" width="100" height="200" /></clipPath>
-          <linearGradient id="sp-greenRim" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#17945e" />
-            <stop offset="50%" stop-color="#0b6b42" />
-            <stop offset="100%" stop-color="#06452a" />
-          </linearGradient>
-          <linearGradient id="sp-goldRimCoin" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#fbd257" />
-            <stop offset="50%" stop-color="#d49c1a" />
-            <stop offset="100%" stop-color="#926308" />
-          </linearGradient>
-          <linearGradient id="sp-greenFace" x1="20%" y1="0%" x2="80%" y2="100%">
-            <stop offset="0%" stop-color="#0e7d4e" />
-            <stop offset="100%" stop-color="#075332" />
-          </linearGradient>
-          <linearGradient id="sp-goldFace" x1="20%" y1="0%" x2="80%" y2="100%">
-            <stop offset="0%" stop-color="#ecc03d" />
-            <stop offset="100%" stop-color="#c08a14" />
-          </linearGradient>
-          <linearGradient id="sp-symWhite" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#ffffff" />
-            <stop offset="100%" stop-color="#dbe2ea" />
-          </linearGradient>
-          <linearGradient id="sp-symGold" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#e3b43b" />
-            <stop offset="100%" stop-color="#9f7010" />
-          </linearGradient>
-          <path id="sp-rimTextTop" d="M 19,100 A 81,81 0 0,1 181,100" />
-          <path id="sp-rimTextBottom" d="M 11,100 A 89,89 0 0,0 189,100" />
-        </defs>
-
-        <!-- Ground Soft Shadows -->
-        <ellipse cx="78" cy="202" rx="58" ry="8" fill="rgba(15,23,42,0.12)" />
-        <ellipse cx="210" cy="206" rx="70" ry="9" fill="rgba(15,23,42,0.18)" />
-        <ellipse cx="338" cy="202" rx="56" ry="8" fill="rgba(15,23,42,0.12)" />
-
-        <!-- Left Coin Stack & Sprouting Plant -->
-        <g>
-          <g transform="translate(36, 178)">
-            <path d="M0,12 A20,5 0 0,0 40,12 L40,18 A20,5 0 0,1 0,18 Z" fill="url(#sp-stackSide)" />
-            <ellipse cx="20" cy="12" rx="20" ry="5" fill="url(#sp-stackTop)" stroke="#b45309" stroke-width="0.6" />
-            <path d="M0,6 A20,5 0 0,0 40,6 L40,12 A20,5 0 0,1 0,12 Z" fill="url(#sp-stackSide)" />
-            <ellipse cx="20" cy="6" rx="20" ry="5" fill="url(#sp-stackTop)" stroke="#b45309" stroke-width="0.6" />
-          </g>
-          <g transform="translate(56, 146)">
-            <path d="M0,45 A27,6.5 0 0,0 54,45 L54,51 A27,6.5 0 0,1 0,51 Z" fill="url(#sp-stackSide)" />
-            <ellipse cx="27" cy="45" rx="27" ry="6.5" fill="url(#sp-stackTop)" stroke="#b45309" stroke-width="0.6" />
-            <path d="M0,37 A27,6.5 0 0,0 54,37 L54,43 A27,6.5 0 0,1 0,43 Z" fill="url(#sp-stackSide)" />
-            <ellipse cx="27" cy="37" rx="27" ry="6.5" fill="url(#sp-stackTop)" stroke="#b45309" stroke-width="0.6" />
-            <path d="M0,29 A27,6.5 0 0,0 54,29 L54,35 A27,6.5 0 0,1 0,35 Z" fill="url(#sp-stackSide)" />
-            <ellipse cx="27" cy="29" rx="27" ry="6.5" fill="url(#sp-stackTop)" stroke="#b45309" stroke-width="0.6" />
-            <path d="M0,21 A27,6.5 0 0,0 54,21 L54,27 A27,6.5 0 0,1 0,27 Z" fill="url(#sp-stackSide)" />
-            <ellipse cx="27" cy="21" rx="27" ry="6.5" fill="url(#sp-stackTop)" stroke="#b45309" stroke-width="0.6" />
-            <path d="M0,13 A27,6.5 0 0,0 54,13 L54,19 A27,6.5 0 0,1 0,19 Z" fill="url(#sp-stackSide)" />
-            <ellipse cx="27" cy="13" rx="27" ry="6.5" fill="url(#sp-stackTop)" stroke="#b45309" stroke-width="0.6" />
-            <path d="M0,5 A27,6.5 0 0,0 54,5 L54,11 A27,6.5 0 0,1 0,11 Z" fill="url(#sp-stackSide)" />
-            <ellipse cx="27" cy="5" rx="27" ry="6.5" fill="url(#sp-stackTop)" stroke="#b45309" stroke-width="0.7" />
-          </g>
-          <g>
-            <path d="M 83,150 Q 82,118 85,84" fill="none" stroke="#15803d" stroke-width="3" stroke-linecap="round" />
-            <path d="M 83,128 Q 52,126 42,106 Q 68,104 83,124 Z" fill="url(#sp-leafGrad)" />
-            <path d="M 84,116 Q 112,110 120,88 Q 95,92 84,112 Z" fill="url(#sp-leafGrad)" />
-            <path d="M 84,102 Q 62,86 58,64 Q 80,74 84,98 Z" fill="#22c55e" />
-            <path d="M 85,86 Q 94,64 114,62 Q 106,82 85,86 Z" fill="#16a34a" />
-          </g>
-        </g>
-
-        <!-- Right Coin Stack & Sprout -->
-        <g>
-          <g transform="translate(362, 182)">
-            <path d="M0,10 A18,4.5 0 0,0 36,10 L36,15 A18,4.5 0 0,1 0,15 Z" fill="url(#sp-stackSide)" />
-            <ellipse cx="18" cy="10" rx="18" ry="4.5" fill="url(#sp-stackTop)" stroke="#b45309" stroke-width="0.6" />
-            <path d="M0,4 A18,4.5 0 0,0 36,4 L36,9 A18,4.5 0 0,1 0,9 Z" fill="url(#sp-stackSide)" />
-            <ellipse cx="18" cy="4" rx="18" ry="4.5" fill="url(#sp-stackTop)" stroke="#b45309" stroke-width="0.6" />
-          </g>
-          <g transform="translate(310, 155)">
-            <path d="M0,36 A26,6.2 0 0,0 52,36 L52,42 A26,6.2 0 0,1 0,42 Z" fill="url(#sp-stackSide)" />
-            <ellipse cx="26" cy="36" rx="26" ry="6.2" fill="url(#sp-stackTop)" stroke="#b45309" stroke-width="0.6" />
-            <path d="M0,28 A26,6.2 0 0,0 52,28 L52,34 A26,6.2 0 0,1 0,34 Z" fill="url(#sp-stackSide)" />
-            <ellipse cx="26" cy="28" rx="26" ry="6.2" fill="url(#sp-stackTop)" stroke="#b45309" stroke-width="0.6" />
-            <path d="M0,20 A26,6.2 0 0,0 52,20 L52,26 A26,6.2 0 0,1 0,26 Z" fill="url(#sp-stackSide)" />
-            <ellipse cx="26" cy="20" rx="26" ry="6.2" fill="url(#sp-stackTop)" stroke="#b45309" stroke-width="0.6" />
-            <path d="M0,12 A26,6.2 0 0,0 52,12 L52,18 A26,6.2 0 0,1 0,18 Z" fill="url(#sp-stackSide)" />
-            <ellipse cx="26" cy="12" rx="26" ry="6.2" fill="url(#sp-stackTop)" stroke="#b45309" stroke-width="0.6" />
-            <path d="M0,4 A26,6.2 0 0,0 52,4 L52,10 A26,6.2 0 0,1 0,10 Z" fill="url(#sp-stackSide)" />
-            <ellipse cx="26" cy="4" rx="26" ry="6.2" fill="url(#sp-stackTop)" stroke="#b45309" stroke-width="0.7" />
-          </g>
-          <g>
-            <path d="M 336,158 Q 336,136 338,118" fill="none" stroke="#15803d" stroke-width="2.6" stroke-linecap="round" />
-            <path d="M 336,138 Q 312,130 308,114 Q 328,116 336,134 Z" fill="url(#sp-leafGrad)" />
-            <path d="M 337,128 Q 362,120 368,104 Q 348,106 337,124 Z" fill="#22c55e" />
-          </g>
-        </g>
-
-        <!-- Center Split Green & Gold Tether Coin -->
-        <g transform="translate(122, 26) scale(0.88)" filter="drop-shadow(0 12px 18px rgba(15,23,42,0.32))">
-          <circle cx="100" cy="100" r="97" fill="#0f172a" />
-          <circle cx="100" cy="100" r="95" fill="url(#sp-greenRim)" clip-path="url(#sp-clipLeft)" />
-          <circle cx="100" cy="100" r="95" fill="url(#sp-goldRimCoin)" clip-path="url(#sp-clipRight)" />
-          <circle cx="100" cy="100" r="74" fill="none" stroke="rgba(0,0,0,0.45)" stroke-width="2.5" />
-          <circle cx="100" cy="100" r="72" fill="none" stroke="rgba(255,255,255,0.18)" stroke-width="1" />
-          <circle cx="100" cy="100" r="72" fill="url(#sp-greenFace)" clip-path="url(#sp-clipLeft)" />
-          <circle cx="100" cy="100" r="72" fill="url(#sp-goldFace)" clip-path="url(#sp-clipRight)" />
-          <line x1="100" y1="5" x2="100" y2="195" stroke="rgba(0,0,0,0.16)" stroke-width="1" />
-
-          <text fill="#f8fafc" font-family="Inter, Arial, sans-serif" font-size="9.6" font-weight="800" letter-spacing="0.8">
-            <textPath href="#sp-rimTextTop" startOffset="50%" text-anchor="middle">IN GOD WE TRUST</textPath>
-          </text>
-          <text fill="#f8fafc" font-family="Inter, Arial, sans-serif" font-size="9.6" font-weight="800" letter-spacing="0.8">
-            <textPath href="#sp-rimTextBottom" startOffset="23%" text-anchor="middle">IN GOD WE TRUST</textPath>
-          </text>
-          <text fill="#fef9c3" font-family="Inter, Arial, sans-serif" font-size="9.6" font-weight="800" letter-spacing="0.8">
-            <textPath href="#sp-rimTextBottom" startOffset="77%" text-anchor="middle">IN GOD WE TRUST</textPath>
-          </text>
-
-          <g>
-            <circle cx="29.5" cy="52.5" r="4.2" fill="#090d14" stroke="rgba(255,255,255,0.25)" stroke-width="1" />
-            <circle cx="170.5" cy="52.5" r="4.2" fill="#090d14" stroke="rgba(255,255,255,0.25)" stroke-width="1" />
-            <circle cx="100" cy="184.5" r="4.2" fill="#090d14" stroke="rgba(255,255,255,0.25)" stroke-width="1" />
-          </g>
-
-          <g clip-path="url(#sp-clipLeft)">
-            <path d="M 52,103 A 48,14 0 0,1 148,103 L 138,103 A 38,9 0 0,0 62,103 Z" fill="#e2e8f0" />
-            <path d="M 60,55 H 140 V 75 H 111 V 148 H 89 V 75 H 60 Z" fill="url(#sp-symWhite)" stroke="rgba(0,0,0,0.2)" stroke-width="1" />
-            <path d="M 52,103 A 48,14 0 0,0 148,103 L 138,103 A 38,9 0 0,1 62,103 Z" fill="#ffffff" stroke="rgba(0,0,0,0.18)" stroke-width="1" />
-          </g>
-          <g clip-path="url(#sp-clipRight)">
-            <path d="M 52,103 A 48,14 0 0,1 148,103 L 138,103 A 38,9 0 0,0 62,103 Z" fill="#b47e11" />
-            <path d="M 60,55 H 140 V 75 H 111 V 148 H 89 V 75 H 60 Z" fill="url(#sp-symGold)" stroke="rgba(75,45,0,0.45)" stroke-width="1.2" />
-            <path d="M 52,103 A 48,14 0 0,0 148,103 L 138,103 A 38,9 0 0,1 62,103 Z" fill="#dfb13b" stroke="rgba(75,45,0,0.4)" stroke-width="1.2" />
-          </g>
-        </g>
-      </svg>
-
-      <div class="splash-loader-box">
-        <div class="splash-progress-track">
-          <div class="splash-progress-fill" id="splash-progress-fill"></div>
-        </div>
-        <div class="splash-status" id="splash-status">Loading MinerFi... 0%</div>
-      </div>
-    </div>
-
     <div id="toast">Copied!</div>
 
     <div id="app">
@@ -845,33 +607,17 @@
       ========================================== -->
       <div id="page-home" class="page active">
         
-        <!-- LIVE PAYOUT MARQUEE DI PALING ATAS (BERUBAH TIAP HARI, BERGERAK KANAN KE KIRI) -->
-        <div class="premarket-wrapper">
-          <div class="payout-marquee-bar">
-            <div class="payout-fixed-tag">
-              <span class="pulse-dot"></span>
-              <span class="pm-tag">PAYOUT</span>
-            </div>
-            <div class="payout-track-viewport">
-              <div class="payout-track" id="payout-track"></div>
-            </div>
-          </div>
-        </div>
-
         <!-- HERO COIN (SPLIT GREEN & GOLD TETHER COIN) -->
         <div class="hero-section">
           <div class="coin-wrapper">
             <svg class="coin-3d" viewBox="0 0 200 200">
               <defs>
-                <!-- Left & Right Split Clips -->
                 <clipPath id="clipLeft">
                   <rect x="0" y="0" width="100" height="200" />
                 </clipPath>
                 <clipPath id="clipRight">
                   <rect x="100" y="0" width="100" height="200" />
                 </clipPath>
-
-                <!-- Rim Gradients -->
                 <linearGradient id="greenRim" x1="0%" y1="0%" x2="100%" y2="100%">
                   <stop offset="0%" stop-color="#17945e" />
                   <stop offset="50%" stop-color="#0b6b42" />
@@ -882,8 +628,6 @@
                   <stop offset="50%" stop-color="#d49c1a" />
                   <stop offset="100%" stop-color="#926308" />
                 </linearGradient>
-
-                <!-- Inner Face Gradients -->
                 <linearGradient id="greenFace" x1="20%" y1="0%" x2="80%" y2="100%">
                   <stop offset="0%" stop-color="#0e7d4e" />
                   <stop offset="100%" stop-color="#075332" />
@@ -892,8 +636,6 @@
                   <stop offset="0%" stop-color="#ecc03d" />
                   <stop offset="100%" stop-color="#c08a14" />
                 </linearGradient>
-
-                <!-- Symbol Gradients -->
                 <linearGradient id="symWhite" x1="0%" y1="0%" x2="100%" y2="100%">
                   <stop offset="0%" stop-color="#ffffff" />
                   <stop offset="100%" stop-color="#dbe2ea" />
@@ -902,53 +644,35 @@
                   <stop offset="0%" stop-color="#e3b43b" />
                   <stop offset="100%" stop-color="#9f7010" />
                 </linearGradient>
-
-                <!-- Curved Text Paths -->
                 <path id="rimTextTop" d="M 19,100 A 81,81 0 0,1 181,100" />
                 <path id="rimTextBottom" d="M 11,100 A 89,89 0 0,0 189,100" />
               </defs>
 
-              <!-- Outer Edge Shadow Ring -->
               <circle cx="100" cy="100" r="97" fill="#0f172a" />
-
-              <!-- Outer Rim: Green Left & Gold Right -->
               <circle cx="100" cy="100" r="95" fill="url(#greenRim)" clip-path="url(#clipLeft)" />
               <circle cx="100" cy="100" r="95" fill="url(#goldRimCoin)" clip-path="url(#clipRight)" />
-
-              <!-- Subtle Bevel Groove Between Rim & Inner Face -->
               <circle cx="100" cy="100" r="74" fill="none" stroke="rgba(0,0,0,0.45)" stroke-width="2.5" />
               <circle cx="100" cy="100" r="72" fill="none" stroke="rgba(255,255,255,0.18)" stroke-width="1" />
-
-              <!-- Inner Face: Green Left & Gold Right -->
               <circle cx="100" cy="100" r="72" fill="url(#greenFace)" clip-path="url(#clipLeft)" />
               <circle cx="100" cy="100" r="72" fill="url(#goldFace)" clip-path="url(#clipRight)" />
-
-              <!-- Center Split Line -->
               <line x1="100" y1="5" x2="100" y2="195" stroke="rgba(0,0,0,0.16)" stroke-width="1" />
 
-              <!-- Rim Text: Top ("IN GOD WE TRUST") -->
               <text fill="#f8fafc" font-family="Inter, Arial, sans-serif" font-size="9.6" font-weight="800" letter-spacing="0.8" filter="drop-shadow(0 1px 1px rgba(0,0,0,0.45))">
                 <textPath href="#rimTextTop" startOffset="50%" text-anchor="middle">IN GOD WE TRUST</textPath>
               </text>
-
-              <!-- Rim Text: Bottom Left ("IN GOD WE TRUST") -->
               <text fill="#f8fafc" font-family="Inter, Arial, sans-serif" font-size="9.6" font-weight="800" letter-spacing="0.8" filter="drop-shadow(0 1px 1px rgba(0,0,0,0.45))">
                 <textPath href="#rimTextBottom" startOffset="23%" text-anchor="middle">IN GOD WE TRUST</textPath>
               </text>
-
-              <!-- Rim Text: Bottom Right ("IN GOD WE TRUST") -->
               <text fill="#fef9c3" font-family="Inter, Arial, sans-serif" font-size="9.6" font-weight="800" letter-spacing="0.8" filter="drop-shadow(0 1px 1px rgba(0,0,0,0.45))">
                 <textPath href="#rimTextBottom" startOffset="77%" text-anchor="middle">IN GOD WE TRUST</textPath>
               </text>
 
-              <!-- 3 Dark Rivet Holes on Rim (Cleanly placed in empty gaps between texts) -->
               <g>
                 <circle cx="29.5" cy="52.5" r="4.2" fill="#090d14" stroke="rgba(255,255,255,0.25)" stroke-width="1" />
                 <circle cx="170.5" cy="52.5" r="4.2" fill="#090d14" stroke="rgba(255,255,255,0.25)" stroke-width="1" />
                 <circle cx="100" cy="184.5" r="4.2" fill="#090d14" stroke="rgba(255,255,255,0.25)" stroke-width="1" />
               </g>
 
-              <!-- Center Split Tether Emblem (T + 3D Halo Ring) -->
               <g clip-path="url(#clipLeft)" filter="drop-shadow(0 3px 4px rgba(0,0,0,0.35))">
                 <path d="M 52,103 A 48,14 0 0,1 148,103 L 138,103 A 38,9 0 0,0 62,103 Z" fill="#e2e8f0" />
                 <path d="M 60,55 H 140 V 75 H 111 V 148 H 89 V 75 H 60 Z" fill="url(#symWhite)" stroke="rgba(0,0,0,0.2)" stroke-width="1" />
@@ -967,7 +691,7 @@
           <div class="brand-sub">Automated Cloud Mining Active</div>
         </div>
 
-        <!-- BALANCE CARD (DAILY PROFIT $0.50) -->
+        <!-- BALANCE CARD (PENAMBANGAN LIVE) -->
         <div class="balance-dark-card">
           <div class="balance-left-icon">
             <i class="fas fa-bolt"></i>
@@ -979,6 +703,17 @@
             <div class="balance-rate">
               <span>Daily Profit: $<span id="rate-display">0.50</span> / 24 hours</span>
             </div>
+          </div>
+        </div>
+
+        <!-- CLAIM PROFIT (KIRI) & MINING BALANCE ORANYE (KANAN) DI ATAS INVESTMENT PACKAGES -->
+        <div class="claim-action-row">
+          <button class="btn-claim-profit" id="btn-claim-profit" onclick="claimProfit()">
+            <i class="fas fa-hand-holding-usd"></i> Claim Profit
+          </button>
+          <div class="mining-balance-box">
+            <span class="mining-balance-label">Mining Balance</span>
+            <span class="mining-balance-val">$<span id="home-mining-balance">0.000000</span></span>
           </div>
         </div>
 
@@ -1000,45 +735,45 @@
       </div>
 
       <!-- ==========================================
-           PAGE 2: TASKS (NO REWARD)
+           PAGE 2: TASKS (TANPA TULISAN OFFICIAL TELEGRAM CHANNEL)
       ========================================== -->
       <div id="page-tasks" class="page">
         <h3 style="font-family:'Outfit',sans-serif; margin-bottom: 8px;">Community Tasks</h3>
         <p style="font-size: 12px; color: var(--text-muted); margin-bottom: 16px;">
-          Join the official community channels below to stay updated with MinerFi:
+          Join the official community channels below to earn instant USDT rewards:
         </p>
 
         <div class="card-theme">
-          <div style="display: flex; justify-content: space-between; align-items: center;">
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px;">
             <div>
               <p style="font-weight: 800; font-size: 14px;">Join Durov Channel</p>
-              <small style="color: var(--text-muted); font-weight: 600;">Official Telegram Channel</small>
+              <small style="color: #15803d; font-weight: 800;">Reward: +$0.25 USDT</small>
             </div>
-            <button id="btn-task-durov" class="btn-gold" style="width: auto; margin:0; padding: 8px 18px; font-size: 12px;" onclick="doTask('durov', 'https://t.me/durov')">
+            <button id="btn-task-durov" class="btn-gold" style="width: auto; margin:0; padding: 8px 18px; font-size: 12px; flex-shrink: 0;" onclick="doTask('durov', 'https://t.me/durov', 0.25)">
               Join
             </button>
           </div>
         </div>
 
         <div class="card-theme">
-          <div style="display: flex; justify-content: space-between; align-items: center;">
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px;">
             <div>
               <p style="font-weight: 800; font-size: 14px;">Join Walt News Channel</p>
-              <small style="color: var(--text-muted); font-weight: 600;">Official Telegram Channel</small>
+              <small style="color: #15803d; font-weight: 800;">Reward: +$0.25 USDT</small>
             </div>
-            <button id="btn-task-walt" class="btn-gold" style="width: auto; margin:0; padding: 8px 18px; font-size: 12px;" onclick="doTask('walt', 'https://t.me/walt_news')">
+            <button id="btn-task-walt" class="btn-gold" style="width: auto; margin:0; padding: 8px 18px; font-size: 12px; flex-shrink: 0;" onclick="doTask('walt', 'https://t.me/walt_news', 0.25)">
               Join
             </button>
           </div>
         </div>
 
         <div class="card-theme">
-          <div style="display: flex; justify-content: space-between; align-items: center;">
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px;">
             <div>
               <p style="font-weight: 800; font-size: 14px;">Join MinerFi Channel</p>
-              <small style="color: var(--text-muted); font-weight: 600;">Official Telegram Channel</small>
+              <small style="color: #15803d; font-weight: 800;">Reward: +$0.50 USDT</small>
             </div>
-            <button id="btn-task-onecoin5" class="btn-gold" style="width: auto; margin:0; padding: 8px 18px; font-size: 12px;" onclick="doTask('onecoin5', 'https://t.me/MinerFi_Channel')">
+            <button id="btn-task-onecoin5" class="btn-gold" style="width: auto; margin:0; padding: 8px 18px; font-size: 12px; flex-shrink: 0;" onclick="doTask('onecoin5', 'https://t.me/MinerFi_Channel', 0.50)">
               Join
             </button>
           </div>
@@ -1063,7 +798,7 @@
 
           <div id="wd-unlocked-box" class="info-box" style="display: block;">
             <b><i class="fas fa-check-circle"></i> Withdrawal System Active!</b><br />
-            You can withdraw your USDT balance directly to your BEP20 wallet (Min. $1.00 USDT).
+            You can withdraw your Mining Balance directly to your BEP20 wallet (Min. $1.00 USDT).
           </div>
 
           <div class="card-theme">
@@ -1080,6 +815,20 @@
             <h4 style="margin-bottom: 10px; font-size: 14px;">USDT Withdrawal History</h4>
             <div id="history-list"></div>
           </div>
+
+          <!-- LIVE PAYOUT VERTICAL MARQUEE (BERGERAK PELAN BAWAH KE ATAS, GANTI NAMA & JUMLAH TIAP HARI) -->
+          <div class="card-theme payout-vertical-card">
+            <div class="payout-vertical-header">
+              <div class="payout-fixed-tag">
+                <span class="pulse-dot"></span>
+                <span class="pm-tag">PAYOUT</span>
+              </div>
+              <span class="payout-live-sub">Live Withdraw</span>
+            </div>
+            <div class="payout-vertical-viewport">
+              <div class="payout-vertical-track" id="payout-track"></div>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -1094,16 +843,6 @@
           <p style="color: var(--text-muted); font-size: 12px; margin-top: 10px; font-weight: 600;">
             Referral Code: <b id="prof-ref-code" style="color:#0f172a; letter-spacing: 1px;">ABCDEF</b>
           </p>
-        </div>
-
-        <!-- MINING BALANCE IN PROFILE -->
-        <div class="card-theme" style="padding: 15px;">
-          <div style="background: #ffffff; padding: 14px; border-radius: 14px; border: 1px solid #e2e8f0; text-align: center;">
-            <small style="color: var(--text-muted); font-size: 10px; font-weight: 800; text-transform: uppercase;">Mining Balance</small>
-            <div style="font-size: 20px; font-weight: 900; color: #0f172a; margin-top: 5px;">
-              $<span id="prof-bal-usdt">0.0000</span>
-            </div>
-          </div>
         </div>
 
         <div class="card-theme">
@@ -1126,7 +865,7 @@
       </div>
     </div>
 
-    <!-- BOTTOM NAV BAR (PROFILE DI KIRI HOME) -->
+    <!-- BOTTOM NAV BAR -->
     <div class="nav-wrapper">
       <div class="nav-dark-capsule">
         <div class="nav-tab-item" id="nav-btn-profile" onclick="nav('profile')">
@@ -1180,45 +919,17 @@
 
     <script>
       // ==========================================
-      // 0. SPLASH / LOADING SCREEN CONTROLLER
-      // ==========================================
-      (function startSplashScreen() {
-        const splash = document.getElementById("splash-screen");
-        const fill = document.getElementById("splash-progress-fill");
-        const status = document.getElementById("splash-status");
-        if (!splash || !fill || !status) return;
-
-        let progress = 0;
-        const timer = setInterval(() => {
-          progress += 4;
-          if (progress >= 100) {
-            progress = 100;
-            fill.style.width = "100%";
-            status.innerText = "MinerFi Ready • 100%";
-            clearInterval(timer);
-            setTimeout(() => {
-              splash.classList.add("hide");
-            }, 350);
-          } else {
-            fill.style.width = progress + "%";
-            status.innerText = "Loading MinerFi... " + progress + "%";
-          }
-        }, 85);
-      })();
-
-      // ==========================================
       // 1. FIREBASE & BOT CONFIGURATION
-      // (GANTI DENGAN CONFIG FIREBASE MILIK ANDA)
       // ==========================================
       const firebaseConfig = {
-  apiKey: "AIzaSyARRiutCfYP131ghXgPo2p0klhKW-n6640",
-  authDomain: "minerfi-bot.firebaseapp.com",
-  databaseURL: "https://minerfi-bot-default-rtdb.asia-southeast1.firebasedatabase.app",
-  projectId: "minerfi-bot",
-  storageBucket: "minerfi-bot.firebasestorage.app",
-  messagingSenderId: "135098499819",
-  appId: "1:135098499819:web:1923344877e9c3b9f174ae"
-};
+        apiKey: "AIzaSyARRiutCfYP131ghXgPo2p0klhKW-n6640",
+        authDomain: "minerfi-bot.firebaseapp.com",
+        databaseURL: "https://minerfi-bot-default-rtdb.asia-southeast1.firebasedatabase.app",
+        projectId: "minerfi-bot",
+        storageBucket: "minerfi-bot.firebasestorage.app",
+        messagingSenderId: "135098499819",
+        appId: "1:135098499819:web:1923344877e9c3b9f174ae"
+      };
 
       const TG_BOT_USERNAME = "MinerFi_bot"; 
       const DEPOSIT_ADDRESS = "0x541160E598Fd2d51c21aA977beb674bb207bFaB8";
@@ -1236,7 +947,7 @@
       // ==========================================
       // 2. ALPHABETICAL REFERRAL CODE ENCODER/DECODER
       // ==========================================
-      const REF_OFFSET = 11881376n; // 26^5 so all codes are at least 6 letters
+      const REF_OFFSET = 11881376n;
 
       function encodeUidToLetters(uid) {
         try {
@@ -1273,7 +984,16 @@
       const tgUser = tg?.initDataUnsafe?.user;
       const startParam = tg?.initDataUnsafe?.start_param;
 
-      const currentUid = tgUser?.id ? String(tgUser.id) : String(Math.floor(1000000 + Math.random() * 9000000));
+      function getFallbackUid() {
+        let saved = localStorage.getItem("minerfi_fallback_uid");
+        if (!saved) {
+          saved = String(Math.floor(1000000 + Math.random() * 9000000));
+          localStorage.setItem("minerfi_fallback_uid", saved);
+        }
+        return saved;
+      }
+
+      const currentUid = tgUser?.id ? String(tgUser.id) : getFallbackUid();
       const currentRefCode = encodeUidToLetters(currentUid);
       const currentUsername = tgUser?.username || tgUser?.first_name || ("User_" + currentUid.slice(-4));
       const currentPhoto = tgUser?.photo_url || "https://i.imgur.com/6VBx3io.png";
@@ -1284,6 +1004,7 @@
         username: currentUsername,
         photo_url: currentPhoto,
         balance: 0.00,
+        unclaimedProfit: 0.00,
         dailyRate: BASE_DAILY_RATE,
         lastSync: Date.now(),
         withdrawUnlocked: true,
@@ -1292,27 +1013,42 @@
         tasks: {}
       };
 
+      let isUserLoaded = false;
+      let lastDbSync = 0;
       let isGlobalUsdtOpen = true;
       let isUnlockAllUsers = false;
       let selectedPkg = 1;
 
       // ==========================================
-      // 4. LIVE WITHDRAW MARQUEE (BERUBAH SETIAP HARI)
+      // 4. LIVE WITHDRAW FEED (100 ORANG/HARI, BERGERAK PELAN BAWAH KE ATAS)
       // ==========================================
       const marqueeNamePool = [
-        "Leona", "Marcus", "Elena", "Daniel", "Sophia", "Lucas",
-        "Mateo", "Chloe", "Liam", "Aria", "Noah", "Olivia",
-        "Ethan", "Maya", "Julian", "Nadia", "Clara", "Ryan",
-        "Hannah", "Kevin", "Zoe", "Adrian", "Bella", "Felix",
-        "Naomi", "Victor", "Sarah", "Leo", "Grace", "Oscar",
-        "Camila", "David", "Ruby", "Nathan", "Rachel", "Owen"
-      ];
-
-      const marqueeAmountPool = [
-        "$1", "$1.15", "$1.20", "$1.45", "$1.50", "$1.80",
-        "$2", "$2.30", "$2.50", "$2.75", "$3", "$3.40",
-        "$4", "$4.50", "$5", "$5.80", "$6.50", "$7.20",
-        "$8", "$9.50", "$10", "$12.50", "$15", "$18", "$25"
+        "Leona", "Marcus", "Elena", "Daniel", "Sophia", "Lucas", "Mateo", "Chloe",
+        "Liam", "Aria", "Noah", "Olivia", "Ethan", "Maya", "Julian", "Nadia",
+        "Clara", "Ryan", "Hannah", "Kevin", "Zoe", "Adrian", "Bella", "Felix",
+        "Naomi", "Victor", "Sarah", "Leo", "Grace", "Oscar", "Camila", "David",
+        "Ruby", "Nathan", "Rachel", "Owen", "Aaron", "Abigail", "Adam", "Aiden",
+        "Alice", "Amara", "Amber", "Amelia", "Andre", "Angela", "Anton", "Arthur",
+        "Astrid", "Audrey", "Austin", "Axel", "Bianca", "Blake", "Brandon", "Brenda",
+        "Brian", "Caleb", "Calvin", "Carla", "Carlos", "Carmen", "Carter", "Celine",
+        "Charles", "Charlotte", "Christian", "Claire", "Cole", "Connor", "Cora", "Damian",
+        "Daphne", "Darius", "Dean", "Dennis", "Derek", "Diana", "Diego", "Dominic",
+        "Dylan", "Edward", "Eileen", "Eleanor", "Eli", "Elijah", "Eliza", "Ella",
+        "Elliot", "Emilia", "Emily", "Emma", "Eric", "Esther", "Eva", "Evan",
+        "Evelyn", "Ezra", "Fabian", "Faith", "Farah", "Fiona", "Flora", "Florence",
+        "Francis", "Frank", "Freya", "Gabriel", "Gavin", "Gemma", "George", "Georgia",
+        "Gianna", "Gordon", "Graham", "Grant", "Grayson", "Hailey", "Harper", "Harrison",
+        "Hazel", "Hector", "Helen", "Henry", "Holly", "Hudson", "Hugo", "Ian",
+        "Ibrahim", "Iris", "Isaac", "Isabel", "Isabella", "Isaiah", "Ivan", "Ivy",
+        "Jack", "Jackson", "Jacob", "Jade", "Jake", "James", "Jasmine", "Jason",
+        "Jasper", "Javier", "Jayden", "Jenna", "Jeremy", "Jesse", "Jessica", "Joel",
+        "Jonah", "Jordan", "Joseph", "Joshua", "Julia", "Justin", "Kai", "Kara",
+        "Karim", "Katherine", "Kayla", "Keith", "Kelly", "Kenneth", "Kira", "Kyle",
+        "Kylie", "Landon", "Laura", "Lauren", "Layla", "Leah", "Lena", "Leon",
+        "Levi", "Lilian", "Lily", "Lincoln", "Logan", "Lola", "Lorenzo", "Louis",
+        "Lucia", "Lucy", "Luke", "Luna", "Lydia", "Madison", "Malik", "Marco",
+        "Maria", "Marina", "Martha", "Martin", "Mason", "Matilda", "Matthew", "Max",
+        "Megan", "Melanie", "Melissa", "Mia", "Michael", "Mila", "Miles", "Miranda"
       ];
 
       function getDailySeed(dateObj) {
@@ -1335,18 +1071,32 @@
 
       function generateDailyWithdrawFeed(dateObj = new Date()) {
         const rand = createSeededRandom(getDailySeed(dateObj));
-        const namesCopy = [...marqueeNamePool];
+        const namesCopy = [...new Set(marqueeNamePool)];
 
         for (let i = namesCopy.length - 1; i > 0; i--) {
           const j = Math.floor(rand() * (i + 1));
           [namesCopy[i], namesCopy[j]] = [namesCopy[j], namesCopy[i]];
         }
 
-        const count = 8; // Menampilkan 8 nama berbeda setiap hari
+        // 100 nominal unik bervariasi antara $1.00 - $50.00 per hari
+        const amountCandidates = [];
+        for (let cents = 100; cents <= 1500; cents += 5) {
+          amountCandidates.push(cents);
+        }
+        for (let cents = 1550; cents <= 5000; cents += 25) {
+          amountCandidates.push(cents);
+        }
+        for (let i = amountCandidates.length - 1; i > 0; i--) {
+          const j = Math.floor(rand() * (i + 1));
+          [amountCandidates[i], amountCandidates[j]] = [amountCandidates[j], amountCandidates[i]];
+        }
+
+        const count = Math.min(100, namesCopy.length, amountCandidates.length);
         const feed = [];
         for (let i = 0; i < count; i++) {
           const name = namesCopy[i];
-          const amt = marqueeAmountPool[Math.floor(rand() * marqueeAmountPool.length)];
+          const amtVal = amountCandidates[i] / 100;
+          const amt = "$" + (Number.isInteger(amtVal) ? amtVal.toFixed(0) : amtVal.toFixed(2));
           feed.push({ name, amt });
         }
         return feed;
@@ -1365,11 +1115,13 @@
 
         const dailyFeed = generateDailyWithdrawFeed(now);
         const itemsHtml = dailyFeed.map(item => `
-          <span class="payout-item">
-            <span class="pm-pair">${item.name} Success Withdraw</span>
+          <div class="payout-v-item">
+            <span class="payout-v-left">
+              <i class="fas fa-check-circle"></i>
+              <span>${item.name} Success Withdraw</span>
+            </span>
             <span class="pm-price">${item.amt}</span>
-            <span class="payout-sep">•</span>
-          </span>
+          </div>
         `).join("");
         track.innerHTML = itemsHtml + itemsHtml;
       }
@@ -1386,58 +1138,61 @@
 
         if (dbFirebase) {
           const userRef = dbFirebase.ref("users/" + currentUid);
-          userRef.once("value", (snap) => {
-            const val = snap.val();
-            if (val) {
-              userState = { ...userState, ...val };
-              if (!userState.refCode) userState.refCode = currentRefCode;
-              if (!userState.tasks) userState.tasks = {};
-              if (!userState.dailyRate || Number(userState.dailyRate) < BASE_DAILY_RATE) userState.dailyRate = BASE_DAILY_RATE;
-            } else {
-              if (resolvedInviterUid && resolvedInviterUid !== currentUid) {
-                userState.invitedBy = resolvedInviterUid;
-                userState.balance = (Number(userState.balance) || 0) + 0.1;
-                recordReferral(resolvedInviterUid);
+          userRef.once(
+            "value",
+            (snap) => {
+              const val = snap.val();
+              if (val) {
+                userState = { ...userState, ...val };
+                if (!userState.refCode) userState.refCode = currentRefCode;
+                if (!userState.tasks) userState.tasks = {};
+                if (userState.unclaimedProfit === undefined) userState.unclaimedProfit = 0;
+                if (!userState.dailyRate || Number(userState.dailyRate) < BASE_DAILY_RATE) {
+                  userState.dailyRate = BASE_DAILY_RATE;
+                }
+              } else {
+                if (resolvedInviterUid && resolvedInviterUid !== currentUid) {
+                  userState.invitedBy = resolvedInviterUid;
+                  userState.balance = (Number(userState.balance) || 0) + 0.1;
+                  recordReferral(resolvedInviterUid);
+                }
+                userRef.set(userState);
               }
-              userRef.set(userState);
-            }
-            calculatePassive();
-            updateUI();
-            listenWithdrawals();
-          });
 
-          userRef.on("child_added", (snap) => {
-            userState[snap.key] = snap.val();
-            if (snap.key === "dailyRate" && (!userState.dailyRate || Number(userState.dailyRate) < BASE_DAILY_RATE)) {
-              userState.dailyRate = BASE_DAILY_RATE;
-            }
-            updateUI();
-          });
+              isUserLoaded = true;
+              calculatePassive(true);
+              updateUI();
+              listenWithdrawals();
 
-          userRef.on("child_changed", (snap) => {
-            userState[snap.key] = snap.val();
-            if (snap.key === "dailyRate" && (!userState.dailyRate || Number(userState.dailyRate) < BASE_DAILY_RATE)) {
-              userState.dailyRate = BASE_DAILY_RATE;
-            }
-            updateUI();
-          });
+              userRef.on("child_changed", (childSnap) => {
+                userState[childSnap.key] = childSnap.val();
+                if (childSnap.key === "dailyRate" && (!userState.dailyRate || Number(userState.dailyRate) < BASE_DAILY_RATE)) {
+                  userState.dailyRate = BASE_DAILY_RATE;
+                }
+                updateUI();
+              });
 
-          userRef.on("child_removed", (snap) => {
-            if (snap.key === "withdrawUnlocked") {
-              userState.withdrawUnlocked = true;
-            } else if (snap.key === "dailyRate") {
-              userState.dailyRate = BASE_DAILY_RATE;
+              userRef.on("child_removed", (childSnap) => {
+                if (childSnap.key === "withdrawUnlocked") {
+                  userState.withdrawUnlocked = true;
+                } else if (childSnap.key === "dailyRate") {
+                  userState.dailyRate = BASE_DAILY_RATE;
+                }
+                updateUI();
+              });
+            },
+            (err) => {
+              console.error("Firebase read failed:", err);
+              showToast("Connection error, retrying...");
+              setTimeout(initUser, 3000);
             }
-            updateUI();
-          });
+          );
 
-          // Saklar 1: Kunci/Buka Global (false = kunci semua)
           dbFirebase.ref("settings/usdtWithdraw").on("value", (snap) => {
             isGlobalUsdtOpen = snap.val() !== false;
             updateUI();
           });
 
-          // Saklar 2: Buka Kunci Semua Akun (true = semua bisa tarik walau akun masih false)
           dbFirebase.ref("settings/unlockAll").on("value", (snap) => {
             isUnlockAllUsers = snap.val() === true;
             updateUI();
@@ -1448,21 +1203,24 @@
           if (local) userState = JSON.parse(local);
           if (!userState.refCode) userState.refCode = currentRefCode;
           if (!userState.tasks) userState.tasks = {};
+          if (userState.unclaimedProfit === undefined) userState.unclaimedProfit = 0;
           if (!userState.dailyRate || Number(userState.dailyRate) < BASE_DAILY_RATE) userState.dailyRate = BASE_DAILY_RATE;
-          calculatePassive();
+          isUserLoaded = true;
+          calculatePassive(true);
           updateUI();
         }
       }
 
-      // Hanya simpan field milik user, agar dailyRate / withdrawUnlocked / refCount dari Admin tidak tertimpa
       function saveUserState() {
+        if (!isUserLoaded) return;
         if (dbFirebase) {
           dbFirebase.ref("users/" + currentUid).update({
             uid: userState.uid,
             refCode: userState.refCode,
             username: userState.username,
             photo_url: userState.photo_url,
-            balance: userState.balance,
+            balance: Number(userState.balance) || 0,
+            unclaimedProfit: Number(userState.unclaimedProfit) || 0,
             lastSync: userState.lastSync,
             invitedBy: userState.invitedBy || null,
             tasks: userState.tasks || {}
@@ -1472,22 +1230,60 @@
         }
       }
 
-      // Hitung mining pasif & hanya update balance + lastSync setiap detik
-      function calculatePassive() {
+      // Penambangan berjalan di kotak Withdrawable Mining Balance (unclaimedProfit)
+      function calculatePassive(forceSync = false) {
+        if (!isUserLoaded) return;
+
         const now = Date.now();
         const elapsed = Math.max(0, now - (Number(userState.lastSync) || now));
         const currentDailyRate = Number(userState.dailyRate) || BASE_DAILY_RATE;
         const ratePerMs = currentDailyRate / 86400000;
-        userState.balance = (Number(userState.balance) || 0) + (elapsed * ratePerMs);
+
+        userState.unclaimedProfit = (Number(userState.unclaimedProfit) || 0) + (elapsed * ratePerMs);
         userState.lastSync = now;
+
         if (dbFirebase) {
+          if (forceSync || (now - lastDbSync >= 10000)) {
+            lastDbSync = now;
+            dbFirebase.ref("users/" + currentUid).update({
+              unclaimedProfit: userState.unclaimedProfit,
+              lastSync: userState.lastSync
+            });
+          }
+        } else {
+          localStorage.setItem("user_" + currentUid, JSON.stringify(userState));
+        }
+      }
+
+      // ==========================================
+      // 5B. CLAIM PROFIT -> TAMBAH KE MINING BALANCE
+      // ==========================================
+      function claimProfit() {
+        if (!isUserLoaded) return showToast("Loading account...");
+        calculatePassive(false);
+
+        const claimable = Number(userState.unclaimedProfit) || 0;
+        if (claimable < 0.000001) {
+          return showToast("No profit ready to claim yet!");
+        }
+
+        userState.balance = (Number(userState.balance) || 0) + claimable;
+        userState.unclaimedProfit = 0;
+        userState.lastSync = Date.now();
+
+        if (dbFirebase) {
+          lastDbSync = Date.now();
           dbFirebase.ref("users/" + currentUid).update({
             balance: userState.balance,
+            unclaimedProfit: 0,
             lastSync: userState.lastSync
           });
         } else {
           localStorage.setItem("user_" + currentUid, JSON.stringify(userState));
         }
+
+        updateUI();
+        showToast(`Claimed +$${claimable.toFixed(6)} to Mining Balance!`);
       }
 
       // ==========================================
@@ -1509,6 +1305,8 @@
       // 7. WITHDRAWAL HANDLERS (MIN. $1.00 USDT)
       // ==========================================
       function handleWithdrawAction() {
+        if (!isUserLoaded) return alert("Please wait, loading account data...");
+
         if (!isGlobalUsdtOpen) {
           return alert("WITHDRAWAL PAUSED:\n\nUSDT withdrawals are temporarily PAUSED for all users by the Administrator for system maintenance.");
         }
@@ -1522,7 +1320,7 @@
 
         if (!addr || addr.length < 20) return alert("Please enter a valid USDT BEP20 address!");
         if (isNaN(amt) || amt < MIN_WITHDRAW_USDT) return alert("Minimum withdrawal is $1.00 USDT!");
-        if ((Number(userState.balance) || 0) < amt) return alert("Insufficient balance!");
+        if ((Number(userState.balance) || 0) < amt) return alert("Insufficient Mining Balance!");
 
         userState.balance = (Number(userState.balance) || 0) - amt;
         saveUserState();
@@ -1663,23 +1461,35 @@
       });
 
       // ==========================================
-      // 9. TASK LOGIC (NO REWARD)
+      // 9. TASK LOGIC (WITH REWARD)
       // ==========================================
-      function doTask(id, url) {
+      const pendingTasks = {};
+
+      function doTask(id, url, reward = 0) {
+        if (!isUserLoaded) {
+          return alert("Please wait, loading account data...");
+        }
         if (userState.tasks && userState.tasks[id]) {
           return alert("This task is already completed!");
         }
+        if (pendingTasks[id]) return;
 
+        pendingTasks[id] = true;
         window.open(url, "_blank");
 
         setTimeout(() => {
+          delete pendingTasks[id];
+          if (userState.tasks && userState.tasks[id]) return;
+
           if (!userState.tasks) userState.tasks = {};
           userState.tasks[id] = true;
-          
+          userState.balance = (Number(userState.balance) || 0) + Number(reward);
+
           saveUserState();
           updateUI();
-          
-          alert("Task completed! Thank you for joining the channel.");
+
+          showToast(`+$${Number(reward).toFixed(2)} USDT Reward!`);
+          alert(`Task completed!\n\nYou received +$${Number(reward).toFixed(2)} USDT in your Mining Balance.`);
         }, 2000);
       }
 
@@ -1697,19 +1507,16 @@
               btn.className = "btn-gold btn-done";
               btn.disabled = true;
               btn.innerHTML = '<i class="fas fa-check"></i> Completed';
-              btn.style.width = "auto";
-              btn.style.margin = "0";
-              btn.style.padding = "8px 18px";
-              btn.style.fontSize = "12px";
             } else {
               btn.className = "btn-gold";
               btn.disabled = false;
               btn.innerHTML = 'Join';
-              btn.style.width = "auto";
-              btn.style.margin = "0";
-              btn.style.padding = "8px 18px";
-              btn.style.fontSize = "12px";
             }
+            btn.style.width = "auto";
+            btn.style.margin = "0";
+            btn.style.padding = "8px 18px";
+            btn.style.fontSize = "12px";
+            btn.style.flexShrink = "0";
           }
         });
       }
@@ -1729,6 +1536,7 @@
       }
 
       function submitManualRef() {
+        if (!isUserLoaded) return alert("Please wait, loading account data...");
         const rawInput = document.getElementById("input-inviter-id").value.trim().toUpperCase();
         if (!rawInput) return alert("Please enter an Inviter Referral Code!");
         if (!/^[A-Z]+$/.test(rawInput)) return alert("Invalid code! Please enter letters only (e.g. XIIQZOJ).");
@@ -1760,12 +1568,12 @@
       // 11. UI SYNCHRONIZATION
       // ==========================================
       function updateUI() {
-        document.getElementById("bal-main").innerText = (Number(userState.balance) || 0).toFixed(6);
+        document.getElementById("bal-main").innerText = (Number(userState.unclaimedProfit) || 0).toFixed(6);
+        document.getElementById("home-mining-balance").innerText = (Number(userState.balance) || 0).toFixed(6);
         document.getElementById("rate-display").innerText = (Number(userState.dailyRate) || BASE_DAILY_RATE).toFixed(2);
         document.getElementById("prof-user").innerText = "@" + userState.username;
         document.getElementById("prof-ref-code").innerText = userState.refCode || currentRefCode;
         document.getElementById("prof-avatar").src = userState.photo_url;
-        document.getElementById("prof-bal-usdt").innerText = (Number(userState.balance) || 0).toFixed(4);
 
         const refCodeLetters = userState.refCode || encodeUidToLetters(userState.uid);
         const refLink = `https://t.me/${TG_BOT_USERNAME}/miniapp?startapp=${refCodeLetters}`;
@@ -1812,10 +1620,18 @@
       initUser();
 
       setInterval(() => {
-        calculatePassive();
-        document.getElementById("bal-main").innerText = (Number(userState.balance) || 0).toFixed(6);
-        document.getElementById("prof-bal-usdt").innerText = (Number(userState.balance) || 0).toFixed(4);
+        if (!isUserLoaded) return;
+        calculatePassive(false);
+        document.getElementById("bal-main").innerText = (Number(userState.unclaimedProfit) || 0).toFixed(6);
+        document.getElementById("home-mining-balance").innerText = (Number(userState.balance) || 0).toFixed(6);
       }, 1000);
+
+      document.addEventListener("visibilitychange", () => {
+        if (document.visibilityState === "hidden") calculatePassive(true);
+      });
+      window.addEventListener("pagehide", () => {
+        calculatePassive(true);
+      });
     </script>
   </body>
 </html>
